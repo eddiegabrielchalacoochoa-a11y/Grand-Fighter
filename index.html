@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>GRAND FIGHTER - Championship Edition</title>
+    <title>GRAND FIGHTER - Arcade Perfection</title>
     <style>
         * {
             box-sizing: border-box;
@@ -25,15 +25,13 @@
             border-radius: 16px;
             padding: 20px;
             box-shadow: 0 0 30px rgba(255,51,102,0.5);
-            max-width: 1200px;
-            width: 100%;
         }
         canvas {
             display: block;
             margin: 0 auto;
             border: 2px solid #ff3366;
             cursor: none;
-            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
         }
         .menu-screen {
             text-align: center;
@@ -41,7 +39,7 @@
         .menu-title {
             font-size: 36px;
             color: #ff3366;
-            text-shadow: 3px 3px 0 #660000;
+            text-shadow: 3px 3px 0 #660000, 0 0 20px #ff3366;
             margin-bottom: 20px;
             letter-spacing: 4px;
         }
@@ -58,7 +56,7 @@
             margin: 30px 0;
         }
         .menu-btn {
-            background: #1a0a0a;
+            background: linear-gradient(90deg, #1a0a0a, #2a0a0a);
             border: 2px solid #ff3366;
             color: #ffaa88;
             font-family: monospace;
@@ -68,29 +66,35 @@
             cursor: pointer;
             text-align: center;
             transition: 0.1s;
+            box-shadow: 0 0 10px rgba(255,51,102,0.3);
         }
         .menu-btn:hover {
-            background: #ff3366;
+            background: linear-gradient(90deg, #ff3366, #ff6688);
             color: #fff;
             transform: scale(1.02);
+            box-shadow: 0 0 20px #ff3366;
         }
         .character-select {
             display: flex;
-            justify-content: space-between;
-            gap: 20px;
+            justify-content: center;
+            gap: 30px;
             margin-bottom: 20px;
+            flex-wrap: wrap;
         }
         .select-panel {
             flex: 1;
+            min-width: 250px;
             background: #0a0a0a;
             border: 2px solid #ff3366;
             border-radius: 8px;
             padding: 15px;
             text-align: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
         }
         .select-panel h3 {
             color: #ff3366;
             margin-bottom: 15px;
+            text-shadow: 0 0 5px #ff3366;
         }
         .char-list {
             display: grid;
@@ -103,16 +107,19 @@
             padding: 8px;
             cursor: pointer;
             text-align: center;
-            font-size: 12px;
+            font-size: 11px;
             transition: 0.1s;
+            border-radius: 6px;
         }
         .char-option:hover {
             background: #ff3366;
             color: #fff;
+            transform: scale(1.02);
         }
         .char-option.selected {
             background: #ff3366;
             border-color: #ffcc00;
+            box-shadow: 0 0 10px #ff3366;
         }
         .story-box {
             background: #0a0a0a;
@@ -120,13 +127,11 @@
             padding: 15px;
             margin: 15px 0;
             border-radius: 8px;
-            max-height: 200px;
+            max-height: 150px;
             overflow-y: auto;
-            font-size: 11px;
-            line-height: 1.5;
-        }
-        .story-box p {
-            margin: 8px 0;
+            font-size: 10px;
+            line-height: 1.6;
+            color: #ffccaa;
         }
         .controls-panel {
             margin-top: 20px;
@@ -140,16 +145,13 @@
             border: 1px solid #ff3366;
             padding: 10px 20px;
             border-radius: 8px;
-            font-size: 10px;
+            font-size: 9px;
             color: #ffaa88;
             flex: 1;
         }
         .control-box h4 {
             margin: 0 0 8px 0;
             color: #ff3366;
-        }
-        .control-box p {
-            margin: 3px 0;
         }
         .health-bar-container {
             display: flex;
@@ -163,22 +165,24 @@
         }
         .health-bar-bg {
             background: #3a0a0a;
-            height: 20px;
+            height: 25px;
             border: 1px solid #ff3366;
-            border-radius: 10px;
+            border-radius: 12px;
             overflow: hidden;
+            box-shadow: inset 0 0 5px #000;
         }
         .health-bar-fill {
             background: linear-gradient(90deg, #ff3366, #ff6688);
             width: 100%;
             height: 100%;
             transition: width 0.1s;
+            box-shadow: 0 0 5px #ff3366;
         }
         .super-bar {
             background: #2a0a2a;
-            height: 10px;
+            height: 12px;
             border: 1px solid #ff66aa;
-            border-radius: 5px;
+            border-radius: 6px;
             margin-top: 5px;
             overflow: hidden;
         }
@@ -187,11 +191,43 @@
             width: 0%;
             height: 100%;
             transition: width 0.1s;
+            box-shadow: 0 0 5px #ff66ff;
         }
-        .char-name {
-            font-size: 12px;
-            margin-bottom: 4px;
+        button {
+            background: linear-gradient(90deg, #ff3366, #cc2255);
+            border: none;
+            color: #fff;
+            font-family: monospace;
             font-weight: bold;
+            padding: 8px 16px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            border-radius: 8px;
+            transition: 0.1s;
+        }
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 10px #ff3366;
+        }
+        .winner-message {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+            padding: 10px;
+            background: #000000aa;
+            border-radius: 8px;
+            color: #ffcc44;
+            text-shadow: 0 0 10px #ff6600;
+        }
+        .vs-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff3366;
+            text-shadow: 0 0 10px #ff3366;
+            text-align: center;
+            margin: 10px;
         }
         .cinematic-overlay {
             position: fixed;
@@ -214,68 +250,41 @@
             max-width: 600px;
             text-align: center;
             color: #ffaa88;
+            box-shadow: 0 0 30px #ff3366;
         }
         .cinematic-box h2 {
             color: #ff3366;
-        }
-        .cinematic-box button {
-            background: #ff3366;
-            border: none;
-            color: #fff;
-            padding: 10px 20px;
-            margin-top: 20px;
-            cursor: pointer;
-            font-family: monospace;
+            text-shadow: 0 0 5px #ff3366;
         }
         kbd {
             background: #2a0a0a;
             border: 1px solid #ff3366;
             border-radius: 4px;
             padding: 2px 6px;
-            font-family: monospace;
             font-weight: bold;
         }
         .fight-area {
             display: none;
         }
-        .music-control {
-            text-align: center;
-            margin-top: 10px;
-        }
-        .back-btn {
-            background: #333;
-            margin-top: 10px;
-        }
-        .winner-message {
-            text-align: center;
-            font-size: 24px;
-            font-weight: bold;
-            margin-top: 10px;
-            padding: 10px;
-            background: #000000aa;
-            border-radius: 8px;
-            color: #ffcc44;
-        }
-        .story-mode-progress {
-            background: #1a0a0a;
-            padding: 8px;
-            margin-bottom: 10px;
-            text-align: center;
-            border-radius: 8px;
-            font-size: 11px;
+        .pixel-glow {
+            text-shadow: 0 0 5px currentColor;
         }
     </style>
 </head>
 <body>
-<div class="game-container" id="gameContainer">
+<div class="game-container">
     <!-- PANTALLA DE INICIO -->
     <div id="mainMenu" class="menu-screen">
-        <div class="menu-title">⚡ GRAND FIGHTER ⚡</div>
-        <div class="menu-subtitle">CHAMPIONSHIP EDITION</div>
+        <div class="menu-title">GRAND FIGHTER</div>
+        <div class="menu-subtitle">✦ ARCADE PERFECTION ✦</div>
         <div class="menu-buttons">
             <div class="menu-btn" onclick="showModeSelect()">🏆 START GAME</div>
-            <div class="menu-btn" onclick="showInstructions()">📜 INSTRUCTIONS</div>
+            <div class="menu-btn" onclick="showInstructions()">📜 HOW TO PLAY</div>
             <div class="menu-btn" onclick="showCredits()">🎬 CREDITS</div>
+        </div>
+        <div class="control-box" style="margin-top:20px; text-align:center;">
+            <p>⭐ INSPIRADO EN LOS CLÁSICOS ARCADE ⭐</p>
+            <p style="font-size:9px;">Street Fighter II • Fatal Fury • King of Fighters</p>
         </div>
     </div>
 
@@ -284,8 +293,8 @@
         <div class="menu-title">SELECT MODE</div>
         <div class="menu-buttons">
             <div class="menu-btn" onclick="startStoryMode()">📖 STORY MODE</div>
-            <div class="menu-btn" onclick="startArcadeMode()">🎮 ARCADE (VS CPU)</div>
-            <div class="menu-btn" onclick="showCharacterSelect('vs')">👥 VS MODE (2 PLAYERS)</div>
+            <div class="menu-btn" onclick="startArcadeMode()">🎮 ARCADE VS CPU</div>
+            <div class="menu-btn" onclick="showCharacterSelect('vs')">👥 VS MODE (2P)</div>
             <div class="menu-btn" onclick="backToMainMenu()">◀ BACK</div>
         </div>
     </div>
@@ -295,21 +304,20 @@
         <div class="menu-title">CHOOSE YOUR FIGHTER</div>
         <div class="character-select">
             <div class="select-panel">
-                <h3>⭐ PLAYER 1 ⭐</h3>
+                <h3>⚡ PLAYER 1 ⚡</h3>
                 <div id="p1CharList" class="char-list"></div>
             </div>
             <div class="select-panel" id="p2SelectPanel" style="display:none;">
-                <h3>⭐ PLAYER 2 ⭐</h3>
+                <h3>⚡ PLAYER 2 ⚡</h3>
                 <div id="p2CharList" class="char-list"></div>
             </div>
         </div>
         <div id="storyInfo" class="story-box" style="display:none;">
-            <h4>📖 Character Story</h4>
             <div id="storyText"></div>
         </div>
         <div style="text-align:center; margin-top:20px;">
-            <button onclick="confirmFighters()" style="background:#ff3366; padding:10px 30px;">⚔️ FIGHT! ⚔️</button>
-            <button onclick="backToModeSelect()" class="back-btn">◀ BACK</button>
+            <button onclick="confirmFighters()">⚔️ FIGHT! ⚔️</button>
+            <button onclick="backToModeSelect()" style="background:#333;">◀ BACK</button>
         </div>
     </div>
 
@@ -317,140 +325,140 @@
     <div id="fightArea" style="display:none;">
         <div class="health-bar-container">
             <div class="health-bar-panel">
-                <div class="char-name" id="p1NameDisplay">PLAYER 1</div>
+                <div class="char-name" id="p1NameDisplay" style="font-size:14px; font-weight:bold;">PLAYER 1</div>
                 <div class="health-bar-bg"><div class="health-bar-fill" id="p1HealthBar" style="width:100%"></div></div>
                 <div class="super-bar"><div class="super-fill" id="p1SuperBar" style="width:0%"></div></div>
             </div>
             <div class="health-bar-panel">
-                <div class="char-name" id="p2NameDisplay">PLAYER 2</div>
+                <div class="char-name" id="p2NameDisplay" style="font-size:14px; font-weight:bold;">PLAYER 2</div>
                 <div class="health-bar-bg"><div class="health-bar-fill" id="p2HealthBar" style="width:100%"></div></div>
                 <div class="super-bar"><div class="super-fill" id="p2SuperBar" style="width:0%"></div></div>
             </div>
         </div>
+        <div class="vs-text" id="roundDisplay">ROUND 1</div>
         <canvas id="gameCanvas" width="1000" height="450"></canvas>
         <div class="controls-panel">
             <div class="control-box">
-                <h4>🎮 PLAYER 1 (WASD)</h4>
+                <h4>🎮 P1 (WASD)</h4>
                 <p>←→: <kbd>A</kbd>/<kbd>D</kbd> | ↑↓: <kbd>W</kbd>/<kbd>S</kbd></p>
-                <p>⚔️ <kbd>Y</kbd>=Light <kbd>H</kbd>=Medium <kbd>U</kbd>=Strong</p>
-                <p>🦶 <kbd>J</kbd>=Light <kbd>I</kbd>=Medium <kbd>K</kbd>=Strong</p>
+                <p><kbd>Y</kbd>=Light <kbd>H</kbd>=Med <kbd>U</kbd>=Strong | <kbd>J</kbd>=LK <kbd>I</kbd>=MK <kbd>K</kbd>=HK</p>
                 <p>🔥 SUPER: <kbd>Y+H+U</kbd> juntos</p>
             </div>
             <div class="control-box">
-                <h4>🎮 PLAYER 2 (ARROWS)</h4>
+                <h4>🎮 P2 (ARROWS)</h4>
                 <p>←→: <kbd>←</kbd>/<kbd>→</kbd> | ↑↓: <kbd>↑</kbd>/<kbd>↓</kbd></p>
-                <p>⚔️ <kbd>-</kbd>=Light <kbd>.</kbd>=Medium <kbd>,</kbd>=Strong</p>
-                <p>🦶 <kbd>´</kbd>=Light <kbd>ñ</kbd>=Medium <kbd>l</kbd>=Strong</p>
+                <p><kbd>-</kbd>=LP <kbd>.</kbd>=MP <kbd>,</kbd>=HP | <kbd>´</kbd>=LK <kbd>ñ</kbd>=MK <kbd>l</kbd>=HK</p>
                 <p>🔥 SUPER: <kbd>-+. ,</kbd> juntos</p>
             </div>
         </div>
         <div id="winnerMessage" class="winner-message"></div>
-        <div class="music-control">
+        <div style="text-align:center; margin-top:10px;">
             <button id="resetGameBtn">🔄 RESET FIGHT</button>
             <button id="backToMenuBtn">🏠 MAIN MENU</button>
-            <button id="toggleMusicBtn">🔊 MUSIC ON/OFF</button>
+            <button id="toggleMusicBtn">🔊 MUSIC</button>
         </div>
     </div>
 
-    <!-- PANTALLA DE INSTRUCCIONES -->
+    <!-- INSTRUCCIONES -->
     <div id="instructionsScreen" style="display:none;" class="menu-screen">
-        <div class="menu-title">📜 INSTRUCTIONS</div>
-        <div class="story-box" style="text-align:left; max-height:400px;">
-            <h4>🎮 HOW TO PLAY</h4>
-            <p><strong>OBJECTIVE:</strong> Reduce your opponent's health to zero. Each fighter has 2 rounds to win.</p>
-            <p><strong>BASIC CONTROLS:</strong><br>
-            • Move: A/D or ←/→<br>
-            • Jump: W or ↑<br>
-            • Crouch: S or ↓<br>
-            • Light Punch: Y or -<br>
-            • Medium Punch: H or .<br>
-            • Strong Punch: U or ,<br>
-            • Light Kick: J or ´<br>
-            • Medium Kick: I or ñ<br>
-            • Strong Kick: K or l<br>
-            • SUPER MOVE: Press all 3 punch buttons together</p>
-            <p><strong>SUPER METER:</strong> Fill by landing attacks. When full (100%), you can unleash a devastating Super Move!</p>
-            <p><strong>GAME MODES:</strong><br>
-            • STORY MODE: Play through each character's personal story<br>
-            • ARCADE MODE: Fight against 8 CPU opponents<br>
-            • VS MODE: Challenge a friend locally</p>
-            <p><strong>TIPS:</strong> Special moves deal more damage. Use crouching to dodge high attacks.</p>
+        <div class="menu-title">HOW TO PLAY</div>
+        <div class="story-box" style="max-height:400px; text-align:left;">
+            <h4>🎯 OBJECTIVE</h4>
+            <p>Reduce opponent's health to zero. Win 2 rounds to claim victory!</p>
+            <h4>⚔️ ATTACKS</h4>
+            <p><strong>PLAYER 1:</strong> Y (Light Punch), H (Medium Punch), U (Strong Punch), J (Light Kick), I (Medium Kick), K (Strong Kick)</p>
+            <p><strong>PLAYER 2:</strong> - (Light Punch), . (Medium Punch), , (Strong Punch), ´ (Light Kick), ñ (Medium Kick), l (Strong Kick)</p>
+            <h4>🔥 SUPER MOVE</h4>
+            <p>Fill the SUPER METER by landing attacks. When full (100%), press ALL 3 PUNCH buttons together!</p>
+            <h4>🎮 MOVEMENT</h4>
+            <p>P1: WASD | P2: Arrow keys | Jump, crouch, and approach your enemy!</p>
+            <h4>✨ TIPS</h4>
+            <p>Special moves deal more damage. Use crouching to dodge high attacks.</p>
         </div>
         <div class="menu-buttons"><div class="menu-btn" onclick="backToMainMenu()">◀ BACK</div></div>
     </div>
 
-    <!-- PANTALLA DE CRÉDITOS -->
+    <!-- CRÉDITOS -->
     <div id="creditsScreen" style="display:none;" class="menu-screen">
-        <div class="menu-title">🎬 CREDITS</div>
+        <div class="menu-title">CREDITS</div>
         <div class="story-box" style="text-align:center;">
-            <p><strong>GRAND FIGHTER: CHAMPIONSHIP EDITION</strong></p>
+            <p style="font-size:16px; color:#ff3366;">★ GRAND FIGHTER ★</p>
             <p>─────────────────────</p>
-            <p>🎮 GAME DESIGN & PROGRAMMING<br>Grand Fighter Team</p>
-            <p>🎨 CHARACTER DESIGN<br>Original Creators</p>
-            <p>🎵 MUSIC<br>Rock Arena Soundtrack</p>
-            <p>⚡ SPECIAL THANKS<br>Street Fighter II - Capcom (Inspiration)</p>
+            <p><strong>CREATED BY</strong><br>The Ultimate Fighting Engine</p>
+            <p><strong>INSPIRED BY</strong><br>Street Fighter II • Fatal Fury • King of Fighters</p>
+            <p><strong>MUSIC & SOUND</strong><br>Rock Arcade Orchestra</p>
+            <p><strong>SPECIAL THANKS</strong><br>Capcom • SNK • Arcade Fans Worldwide</p>
             <p>─────────────────────</p>
-            <p>© 2024 Grand Fighter. All rights reserved.<br>Fan game - No copyright infringement intended.</p>
+            <p>© 2024 GRAND FIGHTER TEAM<br>Fan Game - No Copyright Infringement Intended</p>
         </div>
         <div class="menu-buttons"><div class="menu-btn" onclick="backToMainMenu()">◀ BACK</div></div>
     </div>
 </div>
 
 <script>
-    // ===================== FIGHTERS DATA =====================
+    // ===================== PERSONAJES MEJORADOS =====================
     const fighters = {
-        Axel: { name: "AXEL", color1: "#ff6644", color2: "#cc4422", country: "USA", style: "Rock Fist", story: "A former rock guitarist who channels music into devastating punches. Seeking revenge against the syndicate that destroyed his band.", superName: "Power Chord", specialName: "Guitar Smash" },
-        Riot: { name: "RIOT", color1: "#cc44cc", color2: "#992299", country: "UK", style: "Metal Rage", story: "Born in the streets of London, Riot fights for the oppressed. His berserker style is feared worldwide.", superName: "Wall of Death", specialName: "Mosh Pit" },
-        Viper: { name: "VIPER", color1: "#66ff66", color2: "#33aa33", country: "Brazil", style: "Poison Fang", story: "An assassin who uses deadly toxins. She fights to free her brother from a criminal organization.", superName: "Deadly Poison", specialName: "Venom Strike" },
-        Titan: { name: "TITAN", color1: "#aa8866", color2: "#886644", country: "Russia", style: "Power Slam", story: "Once a champion wrestler, now a fighter seeking the ultimate challenge. No opponent is too big.", superName: "Colossal Slam", specialName: "Mountain Crusher" },
-        Nova: { name: "NOVA", color1: "#ffaaff", color2: "#cc88cc", country: "Japan", style: "Cosmic Light", story: "A mysterious warrior with celestial powers. She travels dimensions to maintain cosmic balance.", superName: "Supernova", specialName: "Star Punch" },
-        Ember: { name: "EMBER", color1: "#ff8844", color2: "#cc6622", country: "Australia", style: "Flame Fury", story: "A fire dancer who turned her art into combat. She fights to protect her tribe's sacred flame.", superName: "Inferno Blast", specialName: "Flame Fist" },
-        Cryo: { name: "CRYO", color1: "#88ccff", color2: "#5599cc", country: "Canada", style: "Frostbite", story: "An arctic warrior who controls ice. He seeks the one who froze his village.", superName: "Absolute Zero", specialName: "Frost Knuckle" },
-        Storm: { name: "STORM", color1: "#ffff66", color2: "#cccc33", country: "China", style: "Thunder Roar", story: "A monk who harnesses lightning. He fights to prove his mastery of the thunder god's power.", superName: "Tempest Rage", specialName: "Lightning Jab" }
+        Axel: { name: "AXEL", country: "USA", style: "Rock Fist", story: "A legendary rock guitarist who channels sonic energy into devastating punches. He fights to avenge his fallen band.", color1: "#ff6644", color2: "#cc4422", color3: "#ffaa66", superName: "POWER CHORD", specialName: "Guitar Smash" },
+        Riot: { name: "RIOT", country: "UK", style: "Metal Rage", story: "Born in the brutal streets of London, Riot's berserker style is feared worldwide. He fights for the oppressed.", color1: "#cc44cc", color2: "#992299", color3: "#ff66ff", superName: "WALL OF DEATH", specialName: "Mosh Pit" },
+        Viper: { name: "VIPER", country: "Brazil", style: "Poison Fang", story: "A deadly assassin who uses venomous strikes. She seeks to free her brother from a cartel.", color1: "#66ff66", color2: "#33aa33", color3: "#aaffaa", superName: "DEADLY POISON", specialName: "Venom Strike" },
+        Titan: { name: "TITAN", country: "Russia", style: "Power Slam", story: "Former champion wrestler seeking the ultimate challenge. No opponent is too big.", color1: "#aa8866", color2: "#886644", color3: "#ddbb99", superName: "COLOSSAL SLAM", specialName: "Mountain Crusher" },
+        Nova: { name: "NOVA", country: "Japan", style: "Cosmic Light", story: "Mysterious warrior with celestial powers. She travels dimensions to maintain balance.", color1: "#ffaaff", color2: "#cc88cc", color3: "#ffccff", superName: "SUPERNOVA", specialName: "Star Punch" },
+        Ember: { name: "EMBER", country: "Australia", style: "Flame Fury", story: "A fire dancer turned fighter. She protects her tribe's sacred flame.", color1: "#ff8844", color2: "#cc6622", color3: "#ffbb77", superName: "INFERNO BLAST", specialName: "Flame Fist" },
+        Cryo: { name: "CRYO", country: "Canada", style: "Frostbite", story: "Arctic warrior who controls ice. He seeks the one who froze his village.", color1: "#88ccff", color2: "#5599cc", color3: "#bbddff", superName: "ABSOLUTE ZERO", specialName: "Frost Knuckle" },
+        Storm: { name: "STORM", country: "China", style: "Thunder Roar", story: "A monk who harnesses lightning. He fights to prove his mastery of the thunder god's power.", color1: "#ffff66", color2: "#cccc33", color3: "#ffffaa", superName: "TEMPEST RAGE", specialName: "Lightning Jab" }
     };
 
-    // ===================== GAME STATE =====================
+    // ===================== ESTADO DEL JUEGO =====================
+    let canvas = document.getElementById('gameCanvas');
+    let ctx = canvas.getContext('2d');
     let gameRunning = false;
     let animationId = null;
-    let currentMode = null; // 'story', 'arcade', 'vs'
-    let storyCharacter = null;
+    let currentMode = null;
     let arcadeOpponentIndex = 0;
     let arcadeOpponents = ['Riot', 'Viper', 'Titan', 'Nova', 'Ember', 'Cryo', 'Storm', 'Axel'];
-    
+    let selectedP1 = null;
+    let selectedP2 = null;
+    let currentModeSelect = null;
+
     let p1 = {
         x: 100, y: 380, width: 45, height: 70,
         health: 100, maxHealth: 100,
         superMeter: 0, maxSuper: 100,
-        fighter: null, name: "P1",
-        color1: "#ff6644", color2: "#cc4422", country: "USA", style: "Rock",
+        fighter: null, name: "P1", country: "USA", style: "Fighter",
+        color1: "#ff6644", color2: "#cc4422", color3: "#ffaa66",
         vx: 0, vy: 0, onGround: true,
-        crouching: false, blocking: false,
+        crouching: false,
         stunTimer: 0,
-        facingRight: true, canAct: true,
-        roundWins: 0
+        facingRight: true,
+        roundWins: 0,
+        attackAnim: 0,
+        hitAnim: 0,
+        trail: []
     };
-    
+
     let p2 = {
         x: 855, y: 380, width: 45, height: 70,
         health: 100, maxHealth: 100,
         superMeter: 0, maxSuper: 100,
-        fighter: null, name: "P2",
-        color1: "#44aaff", color2: "#2288cc", country: "Japan", style: "Cosmic",
+        fighter: null, name: "P2", country: "Japan", style: "Fighter",
+        color1: "#44aaff", color2: "#2288cc", color3: "#88ccff",
         vx: 0, vy: 0, onGround: true,
-        crouching: false, blocking: false,
+        crouching: false,
         stunTimer: 0,
-        facingRight: false, canAct: true,
-        roundWins: 0
+        facingRight: false,
+        roundWins: 0,
+        attackAnim: 0,
+        hitAnim: 0,
+        trail: []
     };
-    
-    let winner = null;
-    let roundEnded = false;
+
     let currentRound = 1;
     let maxRounds = 2;
+    let roundEnded = false;
+    let winner = null;
+    let particles = [];
     let hitEffect = { active: false, x: 0, y: 0, timer: 0 };
-    let canvas = document.getElementById('gameCanvas');
-    let ctx = canvas.getContext('2d');
-    
+
     // Input tracking
     const keys = {
         KeyA: false, KeyD: false, KeyW: false, KeyS: false,
@@ -458,36 +466,38 @@
         ArrowLeft: false, ArrowRight: false, ArrowUp: false, ArrowDown: false,
         Minus: false, Period: false, Comma: false, Quote: false, KeyN: false, KeyL: false
     };
-    
+
     let attackCooldown = { p1: 0, p2: 0 };
-    
+
     const attacks = {
-        lightPunch: { damage: 6, speed: 10, range: 55, name: "Light Punch", superGain: 5 },
-        mediumPunch: { damage: 10, speed: 15, range: 60, name: "Medium Punch", superGain: 8 },
-        strongPunch: { damage: 15, speed: 22, range: 65, name: "Strong Punch", superGain: 12 },
-        lightKick: { damage: 7, speed: 10, range: 60, name: "Light Kick", superGain: 5 },
-        mediumKick: { damage: 11, speed: 15, range: 65, name: "Medium Kick", superGain: 8 },
-        strongKick: { damage: 16, speed: 22, range: 70, name: "Strong Kick", superGain: 12 },
-        super: { damage: 35, speed: 15, range: 80, name: "SUPER MOVE", superGain: 0 }
+        lightPunch: { damage: 6, speed: 10, range: 55, name: "Light Punch", superGain: 5, color: "#ffff88" },
+        mediumPunch: { damage: 10, speed: 15, range: 60, name: "Medium Punch", superGain: 8, color: "#ffaa44" },
+        strongPunch: { damage: 15, speed: 22, range: 65, name: "Strong Punch", superGain: 12, color: "#ff6644" },
+        lightKick: { damage: 7, speed: 10, range: 60, name: "Light Kick", superGain: 5, color: "#88ff88" },
+        mediumKick: { damage: 11, speed: 15, range: 65, name: "Medium Kick", superGain: 8, color: "#44ff44" },
+        strongKick: { damage: 16, speed: 22, range: 70, name: "Strong Kick", superGain: 12, color: "#00ff00" },
+        super: { damage: 35, speed: 15, range: 80, name: "SUPER MOVE", superGain: 0, color: "#ff66ff" }
     };
-    
-    // Audio
+
+    // ===================== MÚSICA =====================
     let audioContext = null;
     let musicPlaying = false;
     let musicEnabled = true;
     let musicNodes = [];
-    
+
     function initAudio() {
         if (audioContext) return;
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
     }
-    
+
     function playRockMusic() {
         if (!audioContext || !musicEnabled || musicPlaying) return;
         musicPlaying = true;
-        const now = audioContext.currentTime;
+        const notes = [329.63, 392.00, 440.00, 523.25];
+        let beatTime = audioContext.currentTime;
+        let beatCount = 0;
         
-        function playGuitarNote(freq, time, duration, vol) {
+        function playGuitarNote(freq, time, dur, vol) {
             const osc = audioContext.createOscillator();
             const gain = audioContext.createGain();
             osc.type = 'sawtooth';
@@ -496,8 +506,8 @@
             osc.connect(gain);
             gain.connect(audioContext.destination);
             osc.start(time);
-            gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-            osc.stop(time + duration);
+            gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            osc.stop(time + dur);
             musicNodes.push(osc, gain);
         }
         
@@ -515,10 +525,6 @@
             musicNodes.push(osc, gain);
         }
         
-        let beatTime = now;
-        let beatCount = 0;
-        const notes = [329.63, 392.00, 440.00, 523.25];
-        
         function scheduleBeat() {
             if (!musicPlaying || !musicEnabled) return;
             if (beatCount % 4 === 0) playGuitarNote(notes[0], beatTime, 0.2, 0.2);
@@ -532,58 +538,60 @@
         }
         scheduleBeat();
     }
-    
+
     function stopMusic() {
         musicPlaying = false;
         musicNodes.forEach(n => { try { n.disconnect?.(); } catch(e) {} });
         musicNodes = [];
     }
-    
+
     function toggleMusic() {
         musicEnabled = !musicEnabled;
         if (!musicEnabled) stopMusic();
         else if (audioContext && gameRunning) { musicPlaying = false; playRockMusic(); }
     }
-    
+
     // ===================== CINEMÁTICAS =====================
     function showCinematic(title, text, onClose) {
         const existing = document.querySelector('.cinematic-overlay');
         if (existing) existing.remove();
-        
         const overlay = document.createElement('div');
         overlay.className = 'cinematic-overlay';
-        overlay.innerHTML = `
-            <div class="cinematic-box">
-                <h2>${title}</h2>
-                <p style="line-height:1.8;">${text}</p>
-                <button onclick="this.closest('.cinematic-overlay').remove(); ${onClose ? '(' + onClose + ')()' : ''}">▶ CONTINUE</button>
-            </div>
-        `;
+        overlay.innerHTML = `<div class="cinematic-box"><h2>${title}</h2><p style="line-height:1.8;">${text}</p><button onclick="this.closest('.cinematic-overlay').remove(); ${onClose ? '(' + onClose + ')()' : ''}">▶ CONTINUE</button></div>`;
         document.body.appendChild(overlay);
     }
-    
+
     function showStoryIntro(character) {
-        const char = fighters[character];
-        showCinematic(`⚔️ GRAND FIGHTER: ${char.name}'s STORY ⚔️`, 
-            `🏁 ${char.name} from ${char.country}\n\n${char.story}\n\n"Prove your worth in the arena!"`, 
-            () => startArcadeFight(character));
+        const c = fighters[character];
+        showCinematic(`⚡ GRAND FIGHTER: ${c.name} ⚡`, `${c.name} - ${c.country}\n\n${c.story}\n\n"Prove your worth in the arena!"`, () => startArcadeFight(character));
     }
-    
+
     function showStoryEnding(character) {
-        const char = fighters[character];
-        showCinematic(`🏆 VICTORY! ${char.name}'S ENDING 🏆`, 
-            `After defeating all challengers, ${char.name} returns home a champion.\n\n"${char.style} style prevails! The world recognizes my power."\n\n${char.name} becomes a legend.`, 
-            () => backToMainMenu());
+        const c = fighters[character];
+        showCinematic(`🏆 VICTORY! ${c.name}'S ENDING 🏆`, `After defeating all challengers, ${c.name} returns home a champion.\n\n${c.style} style prevails!\n\n${c.name} becomes a living legend.`, () => backToMainMenu());
     }
-    
+
     function showArcadeIntro(opponent) {
-        const char = fighters[opponent];
-        showCinematic(`🎮 NEXT CHALLENGER 🎮`, 
-            `From ${char.country}: ${char.name}!\n\n"${char.story.split('.')[0]}."`, 
-            () => startArcadeFight(opponent, true));
+        const c = fighters[opponent];
+        showCinematic(`🎮 NEXT CHALLENGER 🎮`, `From ${c.country}: ${c.name}!\n\n"${c.story.split('.')[0]}."`, () => startArcadeFight(opponent, true));
     }
-    
+
     // ===================== FUNCIONES DE PELEA =====================
+    function setFighter(player, fighterName, isP1) {
+        const f = fighters[fighterName];
+        player.fighter = fighterName;
+        player.name = f.name;
+        player.country = f.country;
+        player.style = f.style;
+        player.color1 = f.color1;
+        player.color2 = f.color2;
+        player.color3 = f.color3;
+        if (isP1) { player.x = 100; player.facingRight = true; }
+        else { player.x = 855; player.facingRight = false; }
+        player.health = player.maxHealth;
+        player.superMeter = 0;
+    }
+
     function updateUI() {
         document.getElementById('p1HealthBar').style.width = Math.max(0, (p1.health / p1.maxHealth) * 100) + '%';
         document.getElementById('p2HealthBar').style.width = Math.max(0, (p2.health / p2.maxHealth) * 100) + '%';
@@ -591,46 +599,22 @@
         document.getElementById('p2SuperBar').style.width = (p2.superMeter / p2.maxSuper) * 100 + '%';
         document.getElementById('p1NameDisplay').innerHTML = `${p1.name} (${p1.country})`;
         document.getElementById('p2NameDisplay').innerHTML = `${p2.name} (${p2.country})`;
+        document.getElementById('roundDisplay').innerHTML = `ROUND ${currentRound}`;
     }
-    
-    function checkRoundWinner() {
-        if (p1.health <= 0) { p2.roundWins++; endRound(p2.name); return true; }
-        if (p2.health <= 0) { p1.roundWins++; endRound(p1.name); return true; }
-        return false;
-    }
-    
-    function endRound(winnerName) {
-        if (roundEnded) return;
-        roundEnded = true;
-        
-        if ((p1.roundWins >= maxRounds || p2.roundWins >= maxRounds)) {
-            gameRunning = false;
-            document.getElementById('winnerMessage').innerHTML = `🏆 ${winnerName} WINS THE MATCH! 🏆`;
-            if (currentMode === 'story' && winnerName === p1.name) {
-                setTimeout(() => showStoryEnding(p1.fighter), 2000);
-            } else if (currentMode === 'arcade' && winnerName === p1.name) {
-                arcadeOpponentIndex++;
-                if (arcadeOpponentIndex < arcadeOpponents.length) {
-                    setTimeout(() => showArcadeIntro(arcadeOpponents[arcadeOpponentIndex]), 3000);
-                } else {
-                    setTimeout(() => showArcadeEnding(), 3000);
-                }
-            }
-            return;
+
+    function createParticles(x, y, color, count) {
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: x + Math.random() * 30,
+                y: y + Math.random() * 30,
+                vx: (Math.random() - 0.5) * 5,
+                vy: (Math.random() - 0.5) * 5 - 2,
+                life: 20,
+                color: color
+            });
         }
-        
-        setTimeout(() => {
-            p1.health = p1.maxHealth;
-            p2.health = p2.maxHealth;
-            p1.superMeter = 0;
-            p2.superMeter = 0;
-            p1.x = 100;
-            p2.x = 855;
-            roundEnded = false;
-            updateUI();
-        }, 2000);
     }
-    
+
     function performAttack(attacker, defender, attackKey, isP1) {
         if (!gameRunning || roundEnded) return false;
         if (attackCooldown[isP1 ? 'p1' : 'p2'] > 0) return false;
@@ -639,24 +623,28 @@
         if (!attack) return false;
         
         const dx = Math.abs(attacker.x - defender.x);
-        const dy = Math.abs(attacker.y - defender.y);
-        if (dx > attack.range || dy > 50) return false;
+        if (dx > attack.range) return false;
         
         attackCooldown[isP1 ? 'p1' : 'p2'] = attack.speed;
+        attacker.attackAnim = 5;
+        defender.hitAnim = 5;
+        
         defender.health = Math.max(0, defender.health - attack.damage);
         defender.stunTimer = 10;
         attacker.superMeter = Math.min(attacker.maxSuper, attacker.superMeter + attack.superGain);
         
+        createParticles(defender.x + defender.width/2, defender.y + defender.height/2, attack.color, 8);
+        
         hitEffect.active = true;
         hitEffect.x = defender.x;
-        hitEffect.y = defender.y - 40;
+        hitEffect.y = defender.y;
         hitEffect.timer = 5;
         
         updateUI();
         checkRoundWinner();
         return true;
     }
-    
+
     function performSuper(attacker, defender, isP1) {
         if (!gameRunning || roundEnded) return false;
         if (attacker.superMeter < attacker.maxSuper) return false;
@@ -666,27 +654,83 @@
         if (dx > attacks.super.range) return false;
         
         attackCooldown[isP1 ? 'p1' : 'p2'] = attacks.super.speed;
+        attacker.attackAnim = 10;
+        defender.hitAnim = 15;
+        
         defender.health = Math.max(0, defender.health - attacks.super.damage);
         defender.stunTimer = 25;
         attacker.superMeter = 0;
         
+        createParticles(defender.x + defender.width/2, defender.y + defender.height/2, "#ff66ff", 25);
+        
         hitEffect.active = true;
         hitEffect.x = defender.x;
-        hitEffect.y = defender.y - 50;
+        hitEffect.y = defender.y;
         hitEffect.timer = 10;
         
         updateUI();
         checkRoundWinner();
         return true;
     }
-    
+
+    function checkRoundWinner() {
+        if (roundEnded) return false;
+        if (p1.health <= 0) { p2.roundWins++; endRound(p2.name); return true; }
+        if (p2.health <= 0) { p1.roundWins++; endRound(p1.name); return true; }
+        return false;
+    }
+
+    function endRound(winnerName) {
+        roundEnded = true;
+        if (p1.roundWins >= maxRounds || p2.roundWins >= maxRounds) {
+            gameRunning = false;
+            document.getElementById('winnerMessage').innerHTML = `🏆 ${winnerName} WINS THE MATCH! 🏆`;
+            if (currentMode === 'story' && winnerName === p1.name) setTimeout(() => showStoryEnding(p1.fighter), 3000);
+            else if (currentMode === 'arcade' && winnerName === p1.name) {
+                arcadeOpponentIndex++;
+                if (arcadeOpponentIndex < arcadeOpponents.length) setTimeout(() => showArcadeIntro(arcadeOpponents[arcadeOpponentIndex]), 4000);
+                else setTimeout(() => showArcadeEnding(), 4000);
+            }
+            return;
+        }
+        currentRound++;
+        setTimeout(() => {
+            p1.health = p1.maxHealth;
+            p2.health = p2.maxHealth;
+            p1.superMeter = 0;
+            p2.superMeter = 0;
+            p1.x = 100;
+            p2.x = 855;
+            p1.stunTimer = 0;
+            p2.stunTimer = 0;
+            roundEnded = false;
+            updateUI();
+        }, 2500);
+    }
+
+    function showArcadeEnding() {
+        showCinematic("🏆 GRAND FIGHTER CHAMPION! 🏆", "You have defeated all opponents and become the GRAND FIGHTER CHAMPION!\n\nYour name will be remembered in fighting game history!\n\nTHANK YOU FOR PLAYING!", () => backToMainMenu());
+    }
+
+    // ===================== FÍSICA Y ENTRADAS =====================
     function processInputs() {
         if (attackCooldown.p1 > 0) attackCooldown.p1--;
         if (attackCooldown.p2 > 0) attackCooldown.p2--;
+        if (p1.attackAnim > 0) p1.attackAnim--;
+        if (p2.attackAnim > 0) p2.attackAnim--;
+        if (p1.hitAnim > 0) p1.hitAnim--;
+        if (p2.hitAnim > 0) p2.hitAnim--;
         if (p1.stunTimer > 0) p1.stunTimer--;
         if (p2.stunTimer > 0) p2.stunTimer--;
         if (hitEffect.timer > 0) hitEffect.timer--;
         
+        for (let i = particles.length-1; i >= 0; i--) {
+            particles[i].x += particles[i].vx;
+            particles[i].y += particles[i].vy;
+            particles[i].life--;
+            if (particles[i].life <= 0) particles.splice(i,1);
+        }
+
         // P1 attacks
         if (keys['KeyY']) { performAttack(p1, p2, 'lightPunch', true); keys['KeyY'] = false; }
         if (keys['KeyH']) { performAttack(p1, p2, 'mediumPunch', true); keys['KeyH'] = false; }
@@ -705,14 +749,11 @@
         if (keys['KeyL']) { performAttack(p2, p1, 'strongKick', false); keys['KeyL'] = false; }
         if (keys['Minus'] && keys['Period'] && keys['Comma']) { performSuper(p2, p1, false); keys['Minus'] = false; keys['Period'] = false; keys['Comma'] = false; }
     }
-    
+
     function updatePhysics() {
         if (!gameRunning || roundEnded) return;
+        const GRAVITY = 0.8, GROUND_Y = 380;
         
-        const GRAVITY = 0.8;
-        const GROUND_Y = 380;
-        
-        // P1 movement
         if (p1.stunTimer <= 0) {
             let move = 0;
             if (keys['KeyA']) move = -4;
@@ -722,8 +763,6 @@
             if (keys['KeyW'] && p1.onGround) { p1.vy = -10; p1.onGround = false; }
             if (move !== 0) p1.facingRight = move > 0;
         }
-        
-        // P2 movement
         if (p2.stunTimer <= 0) {
             let move = 0;
             if (keys['ArrowLeft']) move = -4;
@@ -734,92 +773,142 @@
             if (move !== 0) p2.facingRight = move > 0;
         }
         
-        // Gravity
         p1.vy += GRAVITY; p1.y += p1.vy;
-        if (p1.y >= GROUND_Y) { p1.y = GROUND_Y; p1.vy = 0; p1.onGround = true; }
-        else p1.onGround = false;
-        
+        if (p1.y >= GROUND_Y) { p1.y = GROUND_Y; p1.vy = 0; p1.onGround = true; } else p1.onGround = false;
         p2.vy += GRAVITY; p2.y += p2.vy;
-        if (p2.y >= GROUND_Y) { p2.y = GROUND_Y; p2.vy = 0; p2.onGround = true; }
-        else p2.onGround = false;
+        if (p2.y >= GROUND_Y) { p2.y = GROUND_Y; p2.vy = 0; p2.onGround = true; } else p2.onGround = false;
         
-        // Boundaries
         p1.x = Math.max(30, Math.min(canvas.width - p1.width - 30, p1.x));
         p2.x = Math.max(30, Math.min(canvas.width - p2.width - 30, p2.x));
         
-        // Collision
         if (p1.x + p1.width > p2.x && p1.x < p2.x + p2.width && Math.abs(p1.y - p2.y) < 60) {
             if (p1.x < p2.x) p1.x = p2.x - p1.width;
             else p2.x = p1.x - p2.width;
         }
     }
-    
+
     function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
-        // Arena
-        ctx.fillStyle = "#1a1a2a";
+        // Fondo gradiente
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, "#0a0a1a");
+        grad.addColorStop(1, "#1a1a3a");
+        ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // Suelo
+        ctx.fillStyle = "#333355";
         for(let i=0; i<20; i++) ctx.fillRect(i*50, 385, 30, 5);
         ctx.fillStyle = "#222244";
         ctx.fillRect(0, 390, canvas.width, 60);
+        ctx.fillStyle = "#ffaa44";
+        for(let i=0; i<30; i++) ctx.fillRect(10 + i*35, 390, 15, 3);
         
-        // Draw P1
-        ctx.save();
-        let p1DrawX = p1.crouching ? p1.x + 10 : p1.x;
-        if (p1.facingRight) ctx.translate(p1DrawX + p1.width/2, p1.y + p1.height/2);
-        else { ctx.translate(p1DrawX + p1.width/2, p1.y + p1.height/2); ctx.scale(-1, 1); }
-        ctx.fillStyle = p1.color1;
-        ctx.fillRect(-20, p1.crouching ? -20 : -35, 40, p1.crouching ? 45 : 65);
-        ctx.fillStyle = p1.color2;
-        ctx.fillRect(-15, p1.crouching ? -15 : -30, 30, 15);
-        ctx.fillStyle = "#ffccaa";
-        ctx.fillRect(-15, p1.crouching ? -40 : -50, 30, 30);
-        ctx.fillStyle = "#000";
-        ctx.fillRect(p1.facingRight ? 5 : -15, p1.crouching ? -35 : -45, 6, 6);
-        if (p1.fighter) {
-            ctx.font = "bold 8px monospace";
-            ctx.fillStyle = "#ffaa44";
-            ctx.fillText(p1.style, -15, -55);
+        // Partículas
+        for (let p of particles) {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 3, 0, Math.PI*2);
+            ctx.fill();
         }
-        ctx.restore();
-        
-        // Draw P2
-        ctx.save();
-        let p2DrawX = p2.crouching ? p2.x + 10 : p2.x;
-        if (p2.facingRight) ctx.translate(p2DrawX + p2.width/2, p2.y + p2.height/2);
-        else { ctx.translate(p2DrawX + p2.width/2, p2.y + p2.height/2); ctx.scale(-1, 1); }
-        ctx.fillStyle = p2.color1;
-        ctx.fillRect(-20, p2.crouching ? -20 : -35, 40, p2.crouching ? 45 : 65);
-        ctx.fillStyle = p2.color2;
-        ctx.fillRect(-15, p2.crouching ? -15 : -30, 30, 15);
-        ctx.fillStyle = "#ffccaa";
-        ctx.fillRect(-15, p2.crouching ? -40 : -50, 30, 30);
-        ctx.fillStyle = "#000";
-        ctx.fillRect(p2.facingRight ? 5 : -15, p2.crouching ? -35 : -45, 6, 6);
-        if (p2.fighter) {
-            ctx.font = "bold 8px monospace";
-            ctx.fillStyle = "#ffaa44";
-            ctx.fillText(p2.style, -15, -55);
-        }
-        ctx.restore();
         
         // Hit effect
         if (hitEffect.active && hitEffect.timer > 0) {
             ctx.fillStyle = "#ffff00aa";
             ctx.beginPath();
-            ctx.arc(hitEffect.x + 20, hitEffect.y + 30, 20, 0, Math.PI * 2);
+            ctx.arc(hitEffect.x + p1.width/2, hitEffect.y + p1.height/2, 25, 0, Math.PI*2);
+            ctx.fill();
+            ctx.fillStyle = "#ff6600aa";
+            ctx.beginPath();
+            ctx.arc(hitEffect.x + p1.width/2, hitEffect.y + p1.height/2, 15, 0, Math.PI*2);
             ctx.fill();
         }
         
-        ctx.font = "bold 10px monospace";
+        // FUNCIÓN PARA DIBUJAR PERSONAJES
+        function drawFighter(fighter, isP1) {
+            ctx.save();
+            let drawX = fighter.crouching ? fighter.x + 10 : fighter.x;
+            if (fighter.facingRight) ctx.translate(drawX + fighter.width/2, fighter.y + fighter.height/2);
+            else { ctx.translate(drawX + fighter.width/2, fighter.y + fighter.height/2); ctx.scale(-1, 1); }
+            
+            // Sombra
+            ctx.fillStyle = "#00000080";
+            ctx.fillRect(-22, fighter.crouching ? 10 : 25, 44, 10);
+            
+            // Cuerpo
+            const bodyGrad = ctx.createLinearGradient(-20, -30, 20, 30);
+            bodyGrad.addColorStop(0, fighter.color1);
+            bodyGrad.addColorStop(1, fighter.color2);
+            ctx.fillStyle = bodyGrad;
+            ctx.fillRect(-20, fighter.crouching ? -20 : -35, 40, fighter.crouching ? 45 : 65);
+            
+            // Armadura/detalles
+            ctx.fillStyle = fighter.color3;
+            ctx.fillRect(-15, fighter.crouching ? -15 : -30, 30, 12);
+            
+            // Cabeza
+            ctx.fillStyle = "#ffccaa";
+            ctx.fillRect(-15, fighter.crouching ? -40 : -50, 30, 30);
+            
+            // Cabello/peinado
+            ctx.fillStyle = fighter.color2;
+            ctx.fillRect(-18, fighter.crouching ? -45 : -58, 36, 12);
+            
+            // Ojos
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(fighter.facingRight ? 5 : -19, fighter.crouching ? -38 : -48, 6, 6);
+            ctx.fillStyle = "#000";
+            ctx.fillRect(fighter.facingRight ? 6 : -18, fighter.crouching ? -37 : -47, 3, 3);
+            
+            // Cinturón
+            ctx.fillStyle = "#ffcc44";
+            ctx.fillRect(-18, fighter.crouching ? 0 : 15, 36, 6);
+            
+            // Animación de ataque
+            if (fighter.attackAnim > 0) {
+                ctx.fillStyle = `rgba(255, 255, 0, ${fighter.attackAnim/5})`;
+                ctx.fillRect(fighter.facingRight ? 15 : -35, -25, 25, 35);
+            }
+            // Animación de daño
+            if (fighter.hitAnim > 0) {
+                ctx.fillStyle = `rgba(255, 0, 0, ${fighter.hitAnim/5})`;
+                ctx.fillRect(-20, -40, 40, 60);
+            }
+            // Etiqueta de estilo
+            ctx.font = "bold 8px monospace";
+            ctx.fillStyle = "#ffaa44";
+            ctx.shadowBlur = 4;
+            ctx.shadowColor = "#000";
+            ctx.fillText(fighter.style, -20, fighter.crouching ? 35 : 50);
+            ctx.shadowBlur = 0;
+            ctx.restore();
+        }
+        
+        drawFighter(p1, true);
+        drawFighter(p2, false);
+        
+        // Nombres
+        ctx.font = "bold 12px monospace";
         ctx.fillStyle = "#fff";
+        ctx.shadowBlur = 3;
         ctx.fillText(`${p1.name} (${p1.country})`, p1.x, p1.y - 10);
         ctx.fillText(`${p2.name} (${p2.country})`, p2.x, p2.y - 10);
-        ctx.fillStyle = "#ffaa44";
-        ctx.fillText(`ROUND ${currentRound}`, canvas.width/2 - 40, 30);
+        ctx.shadowBlur = 0;
+        
+        // Aura de Súper
+        if (p1.superMeter >= p1.maxSuper) {
+            ctx.fillStyle = "#ff66ff44";
+            ctx.beginPath();
+            ctx.arc(p1.x + p1.width/2, p1.y + p1.height/2, 35, 0, Math.PI*2);
+            ctx.fill();
+        }
+        if (p2.superMeter >= p2.maxSuper) {
+            ctx.fillStyle = "#ff66ff44";
+            ctx.beginPath();
+            ctx.arc(p2.x + p2.width/2, p2.y + p2.height/2, 35, 0, Math.PI*2);
+            ctx.fill();
+        }
     }
-    
+
     function gameLoop() {
         if (!gameRunning) return;
         processInputs();
@@ -827,23 +916,7 @@
         draw();
         requestAnimationFrame(gameLoop);
     }
-    
-    // ===================== SETUP FIGHTERS =====================
-    function setFighter(player, fighterName, isP1) {
-        const f = fighters[fighterName];
-        player.fighter = fighterName;
-        player.name = f.name;
-        player.color1 = f.color1;
-        player.color2 = f.color2;
-        player.country = f.country;
-        player.style = f.style;
-        if (isP1) { player.x = 100; player.facingRight = true; }
-        else { player.x = 855; player.facingRight = false; }
-        player.health = player.maxHealth;
-        player.superMeter = 0;
-        updateUI();
-    }
-    
+
     function startFight(p1Fighter, p2Fighter, mode) {
         currentMode = mode;
         setFighter(p1, p1Fighter, true);
@@ -853,6 +926,7 @@
         currentRound = 1;
         roundEnded = false;
         gameRunning = true;
+        particles = [];
         
         initAudio();
         if (audioContext && audioContext.state === 'suspended') audioContext.resume();
@@ -866,78 +940,7 @@
         if (animationId) cancelAnimationFrame(animationId);
         gameLoop();
     }
-    
-    // ===================== GAME MODES =====================
-    let selectedP1 = null;
-    let selectedP2 = null;
-    let currentModeSelect = null;
-    
-    function showCharacterSelect(mode) {
-        currentModeSelect = mode;
-        document.getElementById('modeSelect').style.display = 'none';
-        document.getElementById('characterSelect').style.display = 'block';
-        document.getElementById('p2SelectPanel').style.display = mode === 'vs' ? 'flex' : 'none';
-        document.getElementById('storyInfo').style.display = mode === 'story' ? 'block' : 'none';
-        
-        const charList = document.getElementById('p1CharList');
-        charList.innerHTML = '';
-        for (let key in fighters) {
-            const div = document.createElement('div');
-            div.className = 'char-option';
-            div.innerHTML = `<strong>${fighters[key].name}</strong><br>${fighters[key].country}`;
-            div.onclick = () => selectCharacter(key, 'p1');
-            charList.appendChild(div);
-        }
-        
-        if (mode === 'vs') {
-            const p2List = document.getElementById('p2CharList');
-            p2List.innerHTML = '';
-            for (let key in fighters) {
-                const div = document.createElement('div');
-                div.className = 'char-option';
-                div.innerHTML = `<strong>${fighters[key].name}</strong><br>${fighters[key].country}`;
-                div.onclick = () => selectCharacter(key, 'p2');
-                p2List.appendChild(div);
-            }
-        }
-    }
-    
-    function selectCharacter(char, player) {
-        if (player === 'p1') {
-            selectedP1 = char;
-            document.querySelectorAll('#p1CharList .char-option').forEach(el => el.classList.remove('selected'));
-            event.target.classList.add('selected');
-            if (currentModeSelect === 'story') {
-                document.getElementById('storyText').innerHTML = `<strong>${fighters[char].name}</strong> from ${fighters[char].country}<br><br>${fighters[char].story}<br><br><em>Style: ${fighters[char].style}</em>`;
-            }
-        } else {
-            selectedP2 = char;
-            document.querySelectorAll('#p2CharList .char-option').forEach(el => el.classList.remove('selected'));
-            event.target.classList.add('selected');
-        }
-    }
-    
-    function confirmFighters() {
-        if (!selectedP1) return;
-        if (currentModeSelect === 'vs' && !selectedP2) return;
-        
-        if (currentModeSelect === 'story') {
-            showStoryIntro(selectedP1);
-        } else if (currentModeSelect === 'arcade') {
-            startArcadeFight(selectedP1);
-        } else {
-            startFight(selectedP1, selectedP2, 'vs');
-        }
-    }
-    
-    function startStoryMode() {
-        showCharacterSelect('story');
-    }
-    
-    function startArcadeMode() {
-        showCharacterSelect('arcade');
-    }
-    
+
     function startArcadeFight(playerChar, isNext = false) {
         if (isNext) {
             setFighter(p2, arcadeOpponents[arcadeOpponentIndex], false);
@@ -947,7 +950,6 @@
             setFighter(p1, playerChar, true);
             setFighter(p2, arcadeOpponents[0], false);
         }
-        
         p1.roundWins = 0;
         p2.roundWins = 0;
         currentRound = 1;
@@ -967,29 +969,23 @@
         if (animationId) cancelAnimationFrame(animationId);
         gameLoop();
     }
-    
-    function showArcadeEnding() {
-        showCinematic("🏆 GRAND FIGHTER CHAMPION! 🏆", 
-            "You have defeated all opponents and become the GRAND FIGHTER CHAMPION!\n\nYour name will be remembered in fighting game history!\n\nTHANK YOU FOR PLAYING!", 
-            () => backToMainMenu());
-    }
-    
-    // ===================== UI NAVIGATION =====================
+
+    // ===================== NAVEGACIÓN =====================
     function showModeSelect() {
         document.getElementById('mainMenu').style.display = 'none';
         document.getElementById('modeSelect').style.display = 'block';
     }
-    
+
     function showInstructions() {
         document.getElementById('mainMenu').style.display = 'none';
         document.getElementById('instructionsScreen').style.display = 'block';
     }
-    
+
     function showCredits() {
         document.getElementById('mainMenu').style.display = 'none';
         document.getElementById('creditsScreen').style.display = 'block';
     }
-    
+
     function backToMainMenu() {
         gameRunning = false;
         stopMusic();
@@ -999,39 +995,70 @@
         document.getElementById('instructionsScreen').style.display = 'none';
         document.getElementById('creditsScreen').style.display = 'none';
         document.getElementById('mainMenu').style.display = 'block';
-        selectedP1 = null;
-        selectedP2 = null;
     }
-    
+
     function backToModeSelect() {
         document.getElementById('characterSelect').style.display = 'none';
         document.getElementById('modeSelect').style.display = 'block';
     }
-    
-    function resetFight() {
-        if (currentMode === 'arcade') {
-            p1.health = p1.maxHealth;
-            p2.health = p2.maxHealth;
-            p1.superMeter = 0;
-            p2.superMeter = 0;
-            p1.x = 100;
-            p2.x = 855;
-            roundEnded = false;
-            updateUI();
-        } else if (currentMode === 'vs') {
-            p1.health = p1.maxHealth;
-            p2.health = p2.maxHealth;
-            p1.superMeter = 0;
-            p2.superMeter = 0;
-            p1.roundWins = 0;
-            p2.roundWins = 0;
-            p1.x = 100;
-            p2.x = 855;
-            roundEnded = false;
-            updateUI();
+
+    function showCharacterSelect(mode) {
+        currentModeSelect = mode;
+        document.getElementById('modeSelect').style.display = 'none';
+        document.getElementById('characterSelect').style.display = 'block';
+        document.getElementById('p2SelectPanel').style.display = mode === 'vs' ? 'flex' : 'none';
+        document.getElementById('storyInfo').style.display = mode === 'story' ? 'block' : 'none';
+        
+        const p1List = document.getElementById('p1CharList');
+        p1List.innerHTML = '';
+        for (let key in fighters) {
+            const div = document.createElement('div');
+            div.className = 'char-option';
+            div.innerHTML = `<strong>${fighters[key].name}</strong><br>${fighters[key].country}`;
+            div.onclick = (function(k){ return function(){ selectCharacter(k, 'p1'); }; })(key);
+            p1List.appendChild(div);
+        }
+        
+        if (mode === 'vs') {
+            const p2List = document.getElementById('p2CharList');
+            p2List.innerHTML = '';
+            for (let key in fighters) {
+                const div = document.createElement('div');
+                div.className = 'char-option';
+                div.innerHTML = `<strong>${fighters[key].name}</strong><br>${fighters[key].country}`;
+                div.onclick = (function(k){ return function(){ selectCharacter(k, 'p2'); }; })(key);
+                p2List.appendChild(div);
+            }
         }
     }
-    
+
+    function selectCharacter(char, player) {
+        if (player === 'p1') {
+            selectedP1 = char;
+            document.querySelectorAll('#p1CharList .char-option').forEach(el => el.classList.remove('selected'));
+            event.target.classList.add('selected');
+            if (currentModeSelect === 'story') {
+                document.getElementById('storyText').innerHTML = `<strong>${fighters[char].name}</strong> from ${fighters[char].country}<br><br>${fighters[char].story}<br><br><em style="color:#ffaa44;">Style: ${fighters[char].style}</em>`;
+            }
+        } else {
+            selectedP2 = char;
+            document.querySelectorAll('#p2CharList .char-option').forEach(el => el.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+    }
+
+    function confirmFighters() {
+        if (!selectedP1) return;
+        if (currentModeSelect === 'vs' && !selectedP2) return;
+        if (currentModeSelect === 'story') showStoryIntro(selectedP1);
+        else if (currentModeSelect === 'arcade') startArcadeFight(selectedP1);
+        else startFight(selectedP1, selectedP2, 'vs');
+    }
+
+    function startStoryMode() { showCharacterSelect('story'); }
+    function startArcadeMode() { showCharacterSelect('arcade'); }
+    function resetFight() { if (currentMode === 'arcade') { p1.health = p1.maxHealth; p2.health = p2.maxHealth; p1.superMeter = 0; p2.superMeter = 0; roundEnded = false; updateUI(); } else if (currentMode === 'vs') { p1.health = p1.maxHealth; p2.health = p2.maxHealth; p1.superMeter = 0; p2.superMeter = 0; p1.roundWins = 0; p2.roundWins = 0; roundEnded = false; currentRound = 1; updateUI(); } }
+
     // Event listeners
     window.addEventListener('keydown', (e) => { if (keys.hasOwnProperty(e.code)) keys[e.code] = true; if (e.code === 'Space') e.preventDefault(); });
     window.addEventListener('keyup', (e) => { if (keys.hasOwnProperty(e.code)) keys[e.code] = false; });
